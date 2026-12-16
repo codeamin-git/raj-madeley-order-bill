@@ -12,7 +12,12 @@ const ini=n=>(n.replace(/\(.*?\)/g,"").match(/[A-Za-z]+/g)||[]).map(w=>w[0]).joi
 const add=(n,g,p,c)=>{const it={c:uq(c||ini(n)),n,g,p};M.push(it);return it};
 const sz=(n,g,a,b,c,l=["Small","Large"])=>{const s=add(`${n} (${l[0]})`,g,a,c);add(`${n} (${l[1]})`,g,b,s.c+"l")};
 const list=(g,arr,pf="")=>arr.forEach(([n,p,c])=>add(n,g,p,c||(pf+ini(n))));
-list("Masala Dishes",[["Chicken Tikka Masala",895,"ctm"],["Tandoori Chicken Masala",895,"tdm"],["Lamb Tikka Masala",950,"ltm"],["Tandoori King Prawn Masala",1395,"kpm"],["Paneer Masala",895,"pnm"],["Vegetable Masala",745,"vm"]]);
+sz("Chicken Tikka Masala","Masala Dishes",595,895,"ctm");
+sz("Tandoori Chicken Masala","Masala Dishes",595,895,"tdm");
+sz("Lamb Tikka Masala","Masala Dishes",620,950,"ltm");
+sz("Tandoori King Prawn Masala","Masala Dishes",795,1395,"kpm");
+sz("Paneer Masala","Masala Dishes",595,895,"pnm");
+sz("Vegetable Masala","Masala Dishes",545,745,"vm");
 [["Our Favourites",FV],["Timeless Classics",CL]].forEach(([g,d])=>d.forEach(([dc,dn])=>PR.forEach(([pc,pn,a,b])=>{if(!(pn=="Paneer"&&dn=="Paneer"))sz(`${pn} ${dn}`,g,a,b,pc+dc)})));
 [["sa","Salmon",1095],["pg","Pangash",795]].forEach(([fc,fn,p])=>[...FV,...CL,["m","Masala"]].forEach(([dc,dn])=>add(`${fn} ${dn}`,"Fish Dishes",p,fc+dc)));
 list("Drinks",[["Coke (Can)",130,"ck"],["Diet Coke (Can)",130,"dc"],["Fanta Orange (Can)",130,"fa"],["Rio (Can)",130,"ri"],["Rubicon Mango (Can)",130,"ru"],["Sprite (Can)",130,"sp"],["Coke (1.5L Bottle)",295,"ckb"],["Fanta Orange (1.5L Bottle)",295,"fab"],["Sprite (1.5L Bottle)",295,"spb"]]);
@@ -40,7 +45,7 @@ function find(q){q=q.trim().toLowerCase();if(!q)return[];const qc=q.replace(/\s/
 let order=[],res=[],act=0,cat="",qty=1,step=0;
 const sub=()=>order.reduce((a,o)=>a+o.i.p*o.q,0);
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),1400)}
-function upd(){const[n,t]=parse($("#q").value);qty=n;res=t?find(t):cat?M.filter(i=>i.g===cat):[];act=0;drawRes()}
+function upd(){const[n,t]=parse($("#q").value);qty=n;res=t?find(t).filter(i=>!cat||i.g===cat):cat?M.filter(i=>i.g===cat):[];act=0;drawRes();$("#res").scrollTop=0}
 function drawRes(){const R=$("#res");if(!res.length){R.innerHTML=`<p class="hint">${$("#q").value.trim()?"No match – try another code or word.":"Type a code above or pick a section."}</p>`;return}
  R.innerHTML=res.slice(0,80).map((i,k)=>`<div class="row${k===act?" act":""}" data-k="${k}" style="--c:${COL[i.g]||"#495057"}"><b class="cd">${esc(i.c)}</b><span class="nm">${esc(i.n)}<small>${esc(i.g)}</small></span><span class="pr">${money(i.p)}</span><button class="add" tabindex="-1" aria-label="Add ${esc(i.n)}">+</button></div>`).join("");
  const a=R.querySelector(".act");if(a&&a.offsetTop>R.scrollTop+R.clientHeight-50||a&&a.offsetTop<R.scrollTop)R.scrollTop=a.offsetTop-60}
