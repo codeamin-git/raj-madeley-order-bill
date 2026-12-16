@@ -37,12 +37,12 @@ input:focus,textarea:focus{border-color:var(--gd);box-shadow:0 0 0 4px var(--gdb
 #q{font-size:18px}
 
 /* section chips */
-.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
-.chip{flex:none;min-height:38px;padding:7px 14px;border-radius:99px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 12%,var(--sf))}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0 8px}
+.chip{min-height:34px;padding:5px 11px;border-radius:99px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 12%,var(--sf))}
 .chip.on{background:var(--c);color:#fff;font-weight:700}
 
 /* results */
-#res{max-height:50vh;overflow-y:auto;margin-top:6px;-webkit-overflow-scrolling:touch}
+#res{min-height:180px;max-height:50vh;overflow-y:auto;margin-top:6px;-webkit-overflow-scrolling:touch}
 @media(min-width:861px){#res{max-height:56vh}}
 .row{display:flex;align-items:center;gap:10px;padding:10px 8px;margin:2px 0;border-left:5px solid var(--c,var(--gd));border-radius:10px;cursor:pointer}
 .row:hover,.row.act{background:color-mix(in srgb,var(--c,#e09f1f) 14%,var(--sf))}
@@ -93,3 +93,6 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 
 @media(max-width:380px){.seg span{padding:12px 16px}.btn{padding:12px 16px}.ol{flex-wrap:wrap}.row{gap:8px}}
 @media print{header,.bar,.acts,.toast,#s1,#s2,.hint{display:none!important}body{background:#fff}.rc,.big{box-shadow:none}}
+
+/* phones: hide the long code tips so more of the list is visible */
+@media(max-width:560px){#s1 .card>.hint{display:none}}
