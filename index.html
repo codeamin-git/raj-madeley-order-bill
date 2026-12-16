@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Raj Madeley – Order Bill</title>
+<meta name="description" content="Order bill calculator for Raj Madeley – search the menu by short codes, choose collection or delivery, add charges and get the total bill.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#a4161a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <h1>Raj Madeley</h1>
+ <div class="orn">✦ ✦ ✦</div>
+ <div class="sub">Your favourite curry, perfected · Order bill</div>
+ <div class="steps" id="steps"><span class="on">🍽 1 · Food</span><span>📝 2 · Details</span><span>🧾 3 · Bill</span></div>
+</header>
+<main class="wrap">
+
+<section class="sec on" id="s1">
+ <div class="grid">
+  <div class="card">
+   <h2>Find food</h2>
+   <input type="text" id="q" placeholder="Try ctm, ltm, chbt, or “2 lbt”…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+   <div class="hint" style="margin-top:8px">Codes: <b>ctm</b> chicken tikka masala · <b>ltm</b> lamb tikka masala · <b>chbt</b> chicken balti · <b>lbt</b> lamb balti. Add <b>l</b> for large (chbtl). Put a number first for quantity (2 ctm).</div>
+   <div class="chips" id="chips"></div>
+   <div id="res"></div>
+  </div>
+  <div class="card">
+   <h2>Order <span id="cnt" style="font:14px 'DM Sans',sans-serif;color:var(--mu)"></span></h2>
+   <div id="ord"></div>
+   <div class="sumrow"><span>Order total</span><b id="sub">£0.00</b></div>
+   <div class="tools">
+    <button class="btn g s" id="cust">+ Custom item</button>
+    <button class="btn g s" id="clr">Clear</button>
+   </div>
+   <div id="cf" hidden style="margin-top:12px">
+    <div class="two"><input type="text" id="cn" placeholder="Item name"><input type="number" id="cp" placeholder="Price £" step="0.01" min="0" inputmode="decimal"></div>
+    <button class="btn s" id="ca" style="margin-top:8px">Add item</button>
+    <div class="err" id="ce"></div>
+   </div>
+  </div>
+ </div>
+ <div class="bar"><div class="t"><span id="barN">0 items</span><b id="barT">£0.00</b></div><button class="btn" id="n1">Next →</button></div>
+</section>
+
+<section class="sec" id="s2">
+ <div class="card" style="max-width:640px;margin:0 auto">
+  <h2>Order details</h2>
+  <div class="seg" role="radiogroup" aria-label="Order type">
+   <label><input type="radio" name="ot" value="collection" checked><span>Collection</span></label>
+   <label><input type="radio" name="ot" value="delivery"><span>Delivery</span></label>
+  </div>
+  <div id="colb" class="field"><label class="l" for="nm">Customer name</label><input type="text" id="nm" autocomplete="off"></div>
+  <div id="delb" hidden>
+   <div class="field"><label class="l" for="ad">Delivery address</label><textarea id="ad" rows="3"></textarea></div>
+   <div class="field"><label class="l" for="dc">Delivery charge (£)</label><input type="number" id="dc" value="2.00" step="0.01" min="0" inputmode="decimal" style="max-width:180px">
+   <div class="hint" style="margin-left:0">Flyer: £2 delivery; orders over 3 miles add £1 per extra mile.</div></div>
+  </div>
+  <div class="field"><label class="l">Add 50p service charge?</label>
+   <div class="seg"><label><input type="radio" name="sv" value="yes" checked><span>Yes</span></label><label><input type="radio" name="sv" value="no"><span>No</span></label></div></div>
+  <div class="field"><label class="l">Add an extra charge?</label>
+   <div class="seg"><label><input type="radio" name="ex" value="yes"><span>Yes</span></label><label><input type="radio" name="ex" value="no" checked><span>No</span></label></div></div>
+  <div id="exb" hidden class="two">
+   <div class="field"><label class="l" for="ea">Extra amount (£)</label><input type="number" id="ea" step="0.01" min="0" inputmode="decimal"></div>
+   <div class="field"><label class="l" for="en">Note (optional)</label><input type="text" id="en"></div>
+  </div>
+  <div class="err" id="e2"></div>
+ </div>
+ <div class="bar"><button class="btn g" data-go="0">← Back</button><button class="btn" id="n2">Show bill →</button></div>
+</section>
+
+<section class="sec" id="s3">
+ <div class="rc" id="rc"></div>
+ <div class="big"><small id="ot">Order total</small><small>TOTAL BILL</small><b id="tb"></b></div>
+ <div class="tools acts" style="justify-content:center;margin-top:16px">
+  <button class="btn g" data-go="1">← Edit details</button>
+  <button class="btn g" id="cp2">Copy bill</button>
+  <button class="btn g" onclick="window.print()">Print / Save PDF</button>
+  <button class="btn" id="nw">New order</button>
+ </div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
