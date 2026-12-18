@@ -42,10 +42,13 @@ const COL={"Masala Dishes":"#d9480f","Our Favourites":"#c2255c","Timeless Classi
 function parse(t){t=t.trim().toLowerCase();let m=t.match(/^(.*\S)\s*[x×]\s*(\d+)$/);if(m)return[Math.max(1,+m[2]),m[1]];m=t.match(/^(\d+)\s*[x×]?\s*(.+)$/);if(m)return[Math.max(1,+m[1]),m[2]];return[1,t]}
 function find(q){q=q.trim().toLowerCase();if(!q)return[];const qc=q.replace(/\s/g,""),ex=M.filter(i=>i.c===qc),px=M.filter(i=>i.c!==qc&&i.c.startsWith(qc)),s=new Set([...ex,...px]),w=q.split(/\s+/);return[...ex,...px,...M.filter(i=>!s.has(i)&&w.every(x=>(i.n+" "+i.g).toLowerCase().includes(x)))]}
 /* ---------- STATE ---------- */
-let order=[],res=[],act=0,cat="",qty=1,step=0;
+let order=[],res=[],act=0,cat="",qty=1,step=0,chipsOpen=false;
 const sub=()=>order.reduce((a,o)=>a+o.i.p*o.q,0);
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),1400)}
-function upd(){const[n,t]=parse($("#q").value);qty=n;res=t?find(t).filter(i=>!cat||i.g===cat):cat?M.filter(i=>i.g===cat):[];act=0;drawRes();$("#res").scrollTop=0}
+function sync(){const typing=$("#q").value.trim()!=="";if(!typing)chipsOpen=false;
+ $("#catBtn").hidden=!typing;$("#chips").hidden=typing&&!chipsOpen;
+ $("#catBtn").textContent="☰ Categories"+(cat?": "+cat:"")+(chipsOpen?" ▴":" ▾");$("#catBtn").setAttribute("aria-expanded",chipsOpen)}
+function upd(){sync();const[n,t]=parse($("#q").value);qty=n;res=t?find(t).filter(i=>!cat||i.g===cat):cat?M.filter(i=>i.g===cat):[];act=0;drawRes();$("#res").scrollTop=0}
 function drawRes(){const R=$("#res");if(!res.length){R.innerHTML=`<p class="hint">${$("#q").value.trim()?"No match – try another code or word.":"Type a code above or pick a section."}</p>`;return}
  R.innerHTML=res.slice(0,80).map((i,k)=>`<div class="row${k===act?" act":""}" data-k="${k}" style="--c:${COL[i.g]||"#495057"}"><b class="cd">${esc(i.c)}</b><span class="nm">${esc(i.n)}<small>${esc(i.g)}</small></span><span class="pr">${money(i.p)}</span><button class="add" tabindex="-1" aria-label="Add ${esc(i.n)}">+</button></div>`).join("");
  const a=R.querySelector(".act");if(a&&a.offsetTop>R.scrollTop+R.clientHeight-50||a&&a.offsetTop<R.scrollTop)R.scrollTop=a.offsetTop-60}
@@ -54,8 +57,9 @@ function drawOrd(){const n=order.reduce((a,o)=>a+o.q,0);
  $("#ord").innerHTML=order.length?order.map((o,k)=>`<div class="ol"><span class="nm">${esc(o.i.n)}<small>${money(o.i.p)} each</small></span><span class="stp"><button data-a="-" data-k="${k}" aria-label="Less">−</button><b>${o.q}</b><button data-a="+" data-k="${k}" aria-label="More">+</button></span><span class="lt">${money(o.i.p*o.q)}</span></div>`).join(""):'<p class="hint">No items yet – add some from the list.</p>';
  $("#sub").textContent=$("#barT").textContent=money(sub());$("#cnt").textContent=n?`(${n})`:"";$("#barN").textContent=n+(n==1?" item":" items")}
 $("#chips").innerHTML=CATS.map(c=>`<button class="chip" data-c="${c}" style="--c:${COL[c]}">${c}</button>`).join("");
-$("#chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;cat=cat===b.dataset.c?"":b.dataset.c;$$(".chip").forEach(c=>c.classList.toggle("on",c.dataset.c===cat));upd()};
+$("#chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;cat=cat===b.dataset.c?"":b.dataset.c;$$(".chip").forEach(c=>c.classList.toggle("on",c.dataset.c===cat));chipsOpen=false;upd()};
 $("#q").oninput=upd;
+$("#catBtn").onclick=()=>{chipsOpen=!chipsOpen;sync()};
 /* clicking the search bar un-selects any section button */
 ["focus","click"].forEach(ev=>$("#q").addEventListener(ev,()=>{if(!cat)return;cat="";$$(".chip").forEach(c=>c.classList.remove("on"));upd()}));
 $("#q").onkeydown=e=>{if(e.key==="ArrowDown"){e.preventDefault();act=Math.min(act+1,Math.min(res.length,80)-1);drawRes()}else if(e.key==="ArrowUp"){e.preventDefault();act=Math.max(act-1,0);drawRes()}else if(e.key==="Enter"&&res[act]){e.preventDefault();addItem(res[act],qty);$("#q").value="";upd()}};
