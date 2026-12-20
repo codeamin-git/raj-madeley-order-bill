@@ -38,7 +38,7 @@ list("Side Dishes",[["Mix Vegetable Curry Sauce",295,"vs"],["Mix Vegetable Bhaji
 list("Sauces",[["Madras Sauce",295,"mdsc"],["Plain Curry Sauce",295,"plcrsc"]]);sz("Alternative Sauce","Sauces",420,495);
 const CATS=["Masala Dishes","Our Favourites","Timeless Classics","Fish Dishes","Starters","Tandoori Specials","Chef Specials","Biryani","Rice Dishes","Side Dishes","Sauces","Sundries","Tortilla Wraps","Loaded Fries","English Dishes","Drinks"];
 const COL={"Masala Dishes":"#d9480f","Our Favourites":"#c2255c","Timeless Classics":"#7048e8","Fish Dishes":"#0c8599","Starters":"#e67700","Tandoori Specials":"#e03131","Chef Specials":"#9c36b5","Biryani":"#f08c00","Rice Dishes":"#2f9e44","Side Dishes":"#5c940d","Sauces":"#a61e4d","Sundries":"#1971c2","Tortilla Wraps":"#d6336c","Loaded Fries":"#e8590c","English Dishes":"#3b5bdb","Drinks":"#1098ad","Custom":"#495057"};
-/* ---------- SEARCH ---------- */
+/* ----------- SEARCH ----------- */
 function parse(t){t=t.trim().toLowerCase();let m=t.match(/^(.*\S)\s*[x×]\s*(\d+)$/);if(m)return[Math.max(1,+m[2]),m[1]];m=t.match(/^(\d+)\s*[x×]?\s*(.+)$/);if(m)return[Math.max(1,+m[1]),m[2]];return[1,t]}
 function find(q){q=q.trim().toLowerCase();if(!q)return[];const qc=q.replace(/\s/g,""),ex=M.filter(i=>i.c===qc),px=M.filter(i=>i.c!==qc&&i.c.startsWith(qc)),s=new Set([...ex,...px]),w=q.split(/\s+/);return[...ex,...px,...M.filter(i=>!s.has(i)&&w.every(x=>(i.n+" "+i.g).toLowerCase().includes(x)))]}
 /* ---------- STATE ---------- */
